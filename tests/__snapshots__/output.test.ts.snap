@@ -1,0 +1,586 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`output formatters > matches the human output snapshot 1`] = `
+"High confidence issues
+
+1. Orphaned file (confidence: 0.96)
+   file: src/duplicate-a.ts:1:1
+   reason:
+     - is unreachable from known entrypoints
+     - has no inbound project imports
+     - has a small surface area, which lowers removal risk
+   suggestion: delete
+   explanation: This file appears to be disconnected from the project graph. Signals: is unreachable from known entrypoints; has no inbound project imports; has a small surface area, which lowers removal risk. Suggested action: delete.
+
+2. Orphaned file (confidence: 0.96)
+   file: src/duplicate-b.ts:1:1
+   reason:
+     - is unreachable from known entrypoints
+     - has no inbound project imports
+     - has a small surface area, which lowers removal risk
+   suggestion: delete
+   explanation: This file appears to be disconnected from the project graph. Signals: is unreachable from known entrypoints; has no inbound project imports; has a small surface area, which lowers removal risk. Suggested action: delete.
+
+3. Orphaned file (confidence: 0.96)
+   file: src/unused-export.ts:1:1
+   reason:
+     - is unreachable from known entrypoints
+     - has no inbound project imports
+     - has a small surface area, which lowers removal risk
+   suggestion: delete
+   explanation: This file appears to be disconnected from the project graph. Signals: is unreachable from known entrypoints; has no inbound project imports; has a small surface area, which lowers removal risk. Suggested action: delete.
+
+4. One-call-site abstraction (confidence: 0.95)
+   files:
+     - src/duplicate-a.ts:1:1
+     - src/duplicate-a.ts:6:10
+   reason:
+     - has exactly one resolved call site
+     - has low cyclomatic complexity
+     - has a small function body
+     - is not part of the public API surface
+   suggestion: inline
+   explanation: This helper may be more abstraction than value. Signals: has exactly one resolved call site; has low cyclomatic complexity; has a small function body; is not part of the public API surface. Suggested action: inline.
+
+5. One-call-site abstraction (confidence: 0.95)
+   files:
+     - src/duplicate-b.ts:1:1
+     - src/duplicate-b.ts:6:10
+   reason:
+     - has exactly one resolved call site
+     - has low cyclomatic complexity
+     - has a small function body
+     - is not part of the public API surface
+   suggestion: inline
+   explanation: This helper may be more abstraction than value. Signals: has exactly one resolved call site; has low cyclomatic complexity; has a small function body; is not part of the public API surface. Suggested action: inline.
+
+6. One-call-site abstraction (confidence: 0.95)
+   files:
+     - src/used.ts:1:1
+     - src/used.ts:6:10
+   reason:
+     - has exactly one resolved call site
+     - has low cyclomatic complexity
+     - has a small function body
+     - is not part of the public API surface
+   suggestion: inline
+   explanation: This helper may be more abstraction than value. Signals: has exactly one resolved call site; has low cyclomatic complexity; has a small function body; is not part of the public API surface. Suggested action: inline.
+
+7. Duplicate helper (confidence: 0.86)
+   files:
+     - src/duplicate-a.ts:1:1
+     - src/duplicate-b.ts:1:1
+   reason:
+     - has 100% normalized body similarity
+     - both implementations are helper-sized
+     - both implementations are low complexity
+     - duplicates logic across files
+   suggestion: consolidate
+   explanation: These helpers appear to duplicate the same logic. Signals: has 100% normalized body similarity; both implementations are helper-sized; both implementations are low complexity; duplicates logic across files. Suggested action: consolidate.
+
+8. Unused export (confidence: 0.86)
+   file: src/duplicate-a.ts:5:1
+   reason:
+     - has no inbound project imports
+     - is not part of the configured entrypoints
+     - lives in a file with no inbound imports
+   suggestion: delete
+   explanation: This export appears to be unused. Signals: has no inbound project imports; is not part of the configured entrypoints; lives in a file with no inbound imports. Suggested action: delete.
+
+9. Unused export (confidence: 0.86)
+   file: src/duplicate-b.ts:5:1
+   reason:
+     - has no inbound project imports
+     - is not part of the configured entrypoints
+     - lives in a file with no inbound imports
+   suggestion: delete
+   explanation: This export appears to be unused. Signals: has no inbound project imports; is not part of the configured entrypoints; lives in a file with no inbound imports. Suggested action: delete.
+
+10. Unused export (confidence: 0.86)
+   file: src/unused-export.ts:1:1
+   reason:
+     - has no inbound project imports
+     - is not part of the configured entrypoints
+     - lives in a file with no inbound imports
+   suggestion: delete
+   explanation: This export appears to be unused. Signals: has no inbound project imports; is not part of the configured entrypoints; lives in a file with no inbound imports. Suggested action: delete.
+
+Scanned 5 files in <duration>ms. Coverage: off. Git signals: off."
+`;
+
+exports[`output formatters > matches the json output snapshot 1`] = `
+"{
+  "metadata": {
+    "rootDir": "<repo>",
+    "scannedFiles": 5,
+    "entrypoints": [
+      "<repo>/src/index.ts"
+    ],
+    "coverageEnabled": false,
+    "gitEnabled": false,
+    "durationMs": <duration>
+  },
+  "summary": {
+    "totalFindings": 10,
+    "byType": {
+      "unused_export": 3,
+      "orphaned_file": 3,
+      "uncovered_function": 0,
+      "one_call_site_abstraction": 3,
+      "duplicate_helper": 1
+    }
+  },
+  "findings": [
+    {
+      "id": "a742c4c9",
+      "type": "orphaned_file",
+      "confidence": 0.96,
+      "signals": [
+        {
+          "kind": "rule_match",
+          "label": "matches the orphaned file rule",
+          "weight": 0.26
+        },
+        {
+          "kind": "unreachable_from_roots",
+          "label": "is unreachable from known entrypoints",
+          "weight": 0.34
+        },
+        {
+          "kind": "no_inbound_imports",
+          "label": "has no inbound project imports",
+          "weight": 0.28
+        },
+        {
+          "kind": "small_surface_area",
+          "label": "has a small surface area, which lowers removal risk",
+          "weight": 0.08
+        }
+      ],
+      "recommendation": "delete",
+      "locations": [
+        {
+          "filePath": "<repo>/src/duplicate-a.ts",
+          "line": 1,
+          "column": 1
+        }
+      ],
+      "explanation": "This file appears to be disconnected from the project graph. Signals: is unreachable from known entrypoints; has no inbound project imports; has a small surface area, which lowers removal risk. Suggested action: delete.",
+      "risk": "low",
+      "fingerprint": "67cbfba0"
+    },
+    {
+      "id": "3b8733ca",
+      "type": "orphaned_file",
+      "confidence": 0.96,
+      "signals": [
+        {
+          "kind": "rule_match",
+          "label": "matches the orphaned file rule",
+          "weight": 0.26
+        },
+        {
+          "kind": "unreachable_from_roots",
+          "label": "is unreachable from known entrypoints",
+          "weight": 0.34
+        },
+        {
+          "kind": "no_inbound_imports",
+          "label": "has no inbound project imports",
+          "weight": 0.28
+        },
+        {
+          "kind": "small_surface_area",
+          "label": "has a small surface area, which lowers removal risk",
+          "weight": 0.08
+        }
+      ],
+      "recommendation": "delete",
+      "locations": [
+        {
+          "filePath": "<repo>/src/duplicate-b.ts",
+          "line": 1,
+          "column": 1
+        }
+      ],
+      "explanation": "This file appears to be disconnected from the project graph. Signals: is unreachable from known entrypoints; has no inbound project imports; has a small surface area, which lowers removal risk. Suggested action: delete.",
+      "risk": "low",
+      "fingerprint": "fc106aa1"
+    },
+    {
+      "id": "155f0975",
+      "type": "orphaned_file",
+      "confidence": 0.96,
+      "signals": [
+        {
+          "kind": "rule_match",
+          "label": "matches the orphaned file rule",
+          "weight": 0.26
+        },
+        {
+          "kind": "unreachable_from_roots",
+          "label": "is unreachable from known entrypoints",
+          "weight": 0.34
+        },
+        {
+          "kind": "no_inbound_imports",
+          "label": "has no inbound project imports",
+          "weight": 0.28
+        },
+        {
+          "kind": "small_surface_area",
+          "label": "has a small surface area, which lowers removal risk",
+          "weight": 0.08
+        }
+      ],
+      "recommendation": "delete",
+      "locations": [
+        {
+          "filePath": "<repo>/src/unused-export.ts",
+          "line": 1,
+          "column": 1
+        }
+      ],
+      "explanation": "This file appears to be disconnected from the project graph. Signals: is unreachable from known entrypoints; has no inbound project imports; has a small surface area, which lowers removal risk. Suggested action: delete.",
+      "risk": "low",
+      "fingerprint": "d875e68c"
+    },
+    {
+      "id": "333ab535",
+      "type": "one_call_site_abstraction",
+      "confidence": 0.95,
+      "signals": [
+        {
+          "kind": "rule_match",
+          "label": "matches the one-call-site abstraction rule",
+          "weight": 0.24
+        },
+        {
+          "kind": "single_call_site",
+          "label": "has exactly one resolved call site",
+          "weight": 0.34
+        },
+        {
+          "kind": "low_complexity",
+          "label": "has low cyclomatic complexity",
+          "weight": 0.14
+        },
+        {
+          "kind": "small_body",
+          "label": "has a small function body",
+          "weight": 0.12
+        },
+        {
+          "kind": "internal_helper",
+          "label": "is not part of the public API surface",
+          "weight": 0.11
+        }
+      ],
+      "recommendation": "inline",
+      "locations": [
+        {
+          "filePath": "<repo>/src/duplicate-a.ts",
+          "line": 1,
+          "column": 1,
+          "endLine": 3,
+          "endColumn": 2,
+          "symbol": "normalizeCurrency"
+        },
+        {
+          "filePath": "<repo>/src/duplicate-a.ts",
+          "line": 6,
+          "column": 10,
+          "symbol": "normalizeCurrency"
+        }
+      ],
+      "explanation": "This helper may be more abstraction than value. Signals: has exactly one resolved call site; has low cyclomatic complexity; has a small function body; is not part of the public API surface. Suggested action: inline.",
+      "risk": "low",
+      "fingerprint": "6d76a67e"
+    },
+    {
+      "id": "1f34353b",
+      "type": "one_call_site_abstraction",
+      "confidence": 0.95,
+      "signals": [
+        {
+          "kind": "rule_match",
+          "label": "matches the one-call-site abstraction rule",
+          "weight": 0.24
+        },
+        {
+          "kind": "single_call_site",
+          "label": "has exactly one resolved call site",
+          "weight": 0.34
+        },
+        {
+          "kind": "low_complexity",
+          "label": "has low cyclomatic complexity",
+          "weight": 0.14
+        },
+        {
+          "kind": "small_body",
+          "label": "has a small function body",
+          "weight": 0.12
+        },
+        {
+          "kind": "internal_helper",
+          "label": "is not part of the public API surface",
+          "weight": 0.11
+        }
+      ],
+      "recommendation": "inline",
+      "locations": [
+        {
+          "filePath": "<repo>/src/duplicate-b.ts",
+          "line": 1,
+          "column": 1,
+          "endLine": 3,
+          "endColumn": 2,
+          "symbol": "normalizeMoney"
+        },
+        {
+          "filePath": "<repo>/src/duplicate-b.ts",
+          "line": 6,
+          "column": 10,
+          "symbol": "normalizeMoney"
+        }
+      ],
+      "explanation": "This helper may be more abstraction than value. Signals: has exactly one resolved call site; has low cyclomatic complexity; has a small function body; is not part of the public API surface. Suggested action: inline.",
+      "risk": "low",
+      "fingerprint": "6c6d1144"
+    },
+    {
+      "id": "957053c5",
+      "type": "one_call_site_abstraction",
+      "confidence": 0.95,
+      "signals": [
+        {
+          "kind": "rule_match",
+          "label": "matches the one-call-site abstraction rule",
+          "weight": 0.24
+        },
+        {
+          "kind": "single_call_site",
+          "label": "has exactly one resolved call site",
+          "weight": 0.34
+        },
+        {
+          "kind": "low_complexity",
+          "label": "has low cyclomatic complexity",
+          "weight": 0.14
+        },
+        {
+          "kind": "small_body",
+          "label": "has a small function body",
+          "weight": 0.12
+        },
+        {
+          "kind": "internal_helper",
+          "label": "is not part of the public API surface",
+          "weight": 0.11
+        }
+      ],
+      "recommendation": "inline",
+      "locations": [
+        {
+          "filePath": "<repo>/src/used.ts",
+          "line": 1,
+          "column": 1,
+          "endLine": 3,
+          "endColumn": 2,
+          "symbol": "decorate"
+        },
+        {
+          "filePath": "<repo>/src/used.ts",
+          "line": 6,
+          "column": 10,
+          "symbol": "decorate"
+        }
+      ],
+      "explanation": "This helper may be more abstraction than value. Signals: has exactly one resolved call site; has low cyclomatic complexity; has a small function body; is not part of the public API surface. Suggested action: inline.",
+      "risk": "low",
+      "fingerprint": "37bba90e"
+    },
+    {
+      "id": "a7be44e4",
+      "type": "duplicate_helper",
+      "confidence": 0.86,
+      "signals": [
+        {
+          "kind": "rule_match",
+          "label": "matches the duplicate helper rule",
+          "weight": 0.22
+        },
+        {
+          "kind": "high_similarity",
+          "label": "has 100% normalized body similarity",
+          "weight": 0.3,
+          "metadata": {
+            "similarity": 1
+          }
+        },
+        {
+          "kind": "helper_sized",
+          "label": "both implementations are helper-sized",
+          "weight": 0.1
+        },
+        {
+          "kind": "low_complexity",
+          "label": "both implementations are low complexity",
+          "weight": 0.1
+        },
+        {
+          "kind": "cross_file_duplication",
+          "label": "duplicates logic across files",
+          "weight": 0.14
+        }
+      ],
+      "recommendation": "consolidate",
+      "locations": [
+        {
+          "filePath": "<repo>/src/duplicate-a.ts",
+          "line": 1,
+          "column": 1,
+          "endLine": 3,
+          "endColumn": 2,
+          "symbol": "normalizeCurrency"
+        },
+        {
+          "filePath": "<repo>/src/duplicate-b.ts",
+          "line": 1,
+          "column": 1,
+          "endLine": 3,
+          "endColumn": 2,
+          "symbol": "normalizeMoney"
+        }
+      ],
+      "explanation": "These helpers appear to duplicate the same logic. Signals: has 100% normalized body similarity; both implementations are helper-sized; both implementations are low complexity; duplicates logic across files. Suggested action: consolidate.",
+      "risk": "low",
+      "fingerprint": "94608f2d"
+    },
+    {
+      "id": "4c9df7bb",
+      "type": "unused_export",
+      "confidence": 0.86,
+      "signals": [
+        {
+          "kind": "rule_match",
+          "label": "matches the unused export rule",
+          "weight": 0.24
+        },
+        {
+          "kind": "no_inbound_imports",
+          "label": "has no inbound project imports",
+          "weight": 0.36
+        },
+        {
+          "kind": "non_entrypoint",
+          "label": "is not part of the configured entrypoints",
+          "weight": 0.14
+        },
+        {
+          "kind": "isolated_file",
+          "label": "lives in a file with no inbound imports",
+          "weight": 0.12
+        }
+      ],
+      "recommendation": "delete",
+      "locations": [
+        {
+          "filePath": "<repo>/src/duplicate-a.ts",
+          "line": 5,
+          "column": 1,
+          "endLine": 7,
+          "endColumn": 2,
+          "symbol": "renderInvoice"
+        }
+      ],
+      "explanation": "This export appears to be unused. Signals: has no inbound project imports; is not part of the configured entrypoints; lives in a file with no inbound imports. Suggested action: delete.",
+      "risk": "low",
+      "fingerprint": "ec80d644"
+    },
+    {
+      "id": "9ecfe165",
+      "type": "unused_export",
+      "confidence": 0.86,
+      "signals": [
+        {
+          "kind": "rule_match",
+          "label": "matches the unused export rule",
+          "weight": 0.24
+        },
+        {
+          "kind": "no_inbound_imports",
+          "label": "has no inbound project imports",
+          "weight": 0.36
+        },
+        {
+          "kind": "non_entrypoint",
+          "label": "is not part of the configured entrypoints",
+          "weight": 0.14
+        },
+        {
+          "kind": "isolated_file",
+          "label": "lives in a file with no inbound imports",
+          "weight": 0.12
+        }
+      ],
+      "recommendation": "delete",
+      "locations": [
+        {
+          "filePath": "<repo>/src/duplicate-b.ts",
+          "line": 5,
+          "column": 1,
+          "endLine": 7,
+          "endColumn": 2,
+          "symbol": "renderReceipt"
+        }
+      ],
+      "explanation": "This export appears to be unused. Signals: has no inbound project imports; is not part of the configured entrypoints; lives in a file with no inbound imports. Suggested action: delete.",
+      "risk": "low",
+      "fingerprint": "3eb2bfee"
+    },
+    {
+      "id": "f22aaee3",
+      "type": "unused_export",
+      "confidence": 0.86,
+      "signals": [
+        {
+          "kind": "rule_match",
+          "label": "matches the unused export rule",
+          "weight": 0.24
+        },
+        {
+          "kind": "no_inbound_imports",
+          "label": "has no inbound project imports",
+          "weight": 0.36
+        },
+        {
+          "kind": "non_entrypoint",
+          "label": "is not part of the configured entrypoints",
+          "weight": 0.14
+        },
+        {
+          "kind": "isolated_file",
+          "label": "lives in a file with no inbound imports",
+          "weight": 0.12
+        }
+      ],
+      "recommendation": "delete",
+      "locations": [
+        {
+          "filePath": "<repo>/src/unused-export.ts",
+          "line": 1,
+          "column": 1,
+          "endLine": 3,
+          "endColumn": 2,
+          "symbol": "unusedPriceFormatter"
+        }
+      ],
+      "explanation": "This export appears to be unused. Signals: has no inbound project imports; is not part of the configured entrypoints; lives in a file with no inbound imports. Suggested action: delete.",
+      "risk": "low",
+      "fingerprint": "7bef1a7a"
+    }
+  ]
+}"
+`;

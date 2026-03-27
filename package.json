@@ -1,0 +1,44 @@
+{
+  "name": "code-residue",
+  "version": "0.1.0",
+  "description": "Detect and safely remove dead, redundant, and AI-generated residue from modern codebases.",
+  "type": "module",
+  "bin": {
+    "code-residue": "./dist/cli.js"
+  },
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsup",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit",
+    "scan:self": "node ./dist/cli.js scan ."
+  },
+  "keywords": [
+    "dead-code",
+    "static-analysis",
+    "typescript",
+    "javascript",
+    "cli"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "minimatch": "^10.0.1",
+    "typescript": "^5.8.2"
+  },
+  "devDependencies": {
+    "@types/node": "^22.14.1",
+    "tsup": "^8.5.0",
+    "vitest": "^3.1.1"
+  }
+}
